@@ -1,0 +1,283 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>J’S Tire Shop | Tire Repair & Affordable Tires in Laredo, TX</title>
+  <meta name="description" content="J’S Tire Shop in Laredo, TX offers reliable and affordable tire services, flat tire repair, tire replacement, and quick customer service. Call today or get directions." />
+
+  <!-- Estilos: diseño moderno, limpio y responsive (mobile-first) -->
+  <style>
+    :root{
+      --bg: #0b0b0b;
+      --surface: #141414;
+      --text: #e8e8e8;
+      --muted: #a9a9a9;
+      --white: #ffffff;
+      --accent: #e21b1b;      /* rojo automotriz */
+      --accent2: #f2b705;     /* amarillo para detalles */
+      --card: #1f1f1f;
+      --radius: 12px;
+      --shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+
+    /* Reset básico */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: var(--text);
+      background: #0a0a0a;
+      line-height: 1.5;
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    /* Contenedor global */
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+    /* Cabecera / Navbar */
+    header{
+      position: sticky; top: 0; z-index: 999;
+      background: rgba(10,10,10,.95);
+      border-bottom: 1px solid #222;
+      backdrop-filter: saturate(1.2);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+    .logo{font-weight:800;letter-spacing:.5px;font-size:1.25rem}
+    .contact-mini{font-size:.9rem;color:#ddd}
+    .cta-mini{display:flex;gap:10px;align-items:center}
+    .btn{padding:12px 16px;border-radius:999px;border:1px solid transparent;font-weight:600;cursor:pointer; transition: transform .2s ease, background .2s ease, color .2s ease;}
+    .btn:focus{outline:2px solid #fff; outline-offset:2px}
+    .btn-primary{background:var(--accent); color:white; }
+    .btn-primary:hover{background:#c01212; transform: translateY(-1px)}
+    .btn-secondary{background:#262626; color:#fff; border:1px solid #333}
+    .btn-secondary:hover{background:#333; transform: translateY(-1px)}
+
+    /* Hero: grid responsive */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr;
+      align-items:center;
+      gap:28px;
+      padding:48px 0 32px;
+    }
+    .hero-content{z-index:1}
+    .hero h1{font-size: clamp(2rem, 3.5vw + 1rem, 4rem); margin:0 0 .6rem}
+    .hero .subtitle{color:#ddd;font-size:1.1rem;margin-bottom:8px}
+    .hero p{color:#ddd;max-width:60ch}
+    .hero-visual{
+      display:flex;justify-content:center;align-items:center;
+      min-height:240px;
+    }
+    .hero-visual img{width:100%;max-width:520px;height:auto;border-radius:14px;box-shadow:var(--shadow)}
+    @media (min-width: 900px){
+      .hero{grid-template-columns: 1.05fr 0.95fr; padding:64px 0 40px}
+      .hero h1{font-size: clamp(2.6rem, 1.2vw + 3rem, 4.8rem);}
+    }
+
+    /* Secciones */
+    section{padding:48px 0;border-bottom:1px solid #1e1e1e}
+    h2{font-size:1.9rem;margin:0 0 12px}
+    .section-intro{color:#bbb;margin-bottom:18px}
+
+    /* Servicios: cards */
+    .services-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:16px}
+    @media (min-width: 600px){ .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media (min-width: 900px){ .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+
+    .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start}
+    .icon{width:38px;height:38px;flex-shrink:0;border-radius:9px;background:#222;display:grid;place-items:center}
+    .card h3{margin:0 0 6px;font-size:1.05rem}
+    .card p{margin:0;color:#c9c9c9;font-size:.95rem}
+
+    /* Reseñas / Trust */
+    .trust{display:grid;gap:14px;grid-template-columns:1fr;align-items:start}
+    @media (min-width: 700px){ .trust{grid-template-columns:1fr 1fr;} }
+    .rating{font-size:1.8rem;font-weight:700;color:#fff}
+    .reviews{background:#1a1a1a;border-radius:var(--radius);padding:16px}
+    .quote{font-style:italic;color:#e8e8e8;margin:6px 0}
+    .quote + .quote{border-top:1px solid #333;padding-top:8px}
+    .trust h3{margin:0 0 6px;font-size:1.25rem}
+
+    /* About / Location / Hours / CTA final */
+    .grid-2{display:grid;gap:16px;grid-template-columns:1fr}
+    @media (min-width: 900px){ .grid-2{grid-template-columns:1fr 1fr;} }
+
+    .map{width:100%;height:260px;border:0;border-radius:12px;overflow:hidden}
+
+    .hours{display:flex;flex-direction:column;gap:6px}
+    .open{font-weight:700;color:#fff;background:var(--accent);padding:10px 12px;border-radius:8px;display:inline-block}
+    .note{color:#bbb;font-size:.95rem}
+
+    /* Footer CTA final */
+    .cta{background:#111;border-top:1px solid #222;padding:28px 0}
+    .cta-inner{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+    .cta h2{margin:0;font-size:1.5rem}
+    .cta p{color:#bbb;margin:0 0 6px}
+    .cta .cta-btn{font-size:1.1rem;padding:14px 22px;border-radius:999px;background:var(--accent);color:white;border:0;cursor:pointer}
+
+    /* Utilidades */
+    .section{padding:40px 0}
+    .sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+  </style>
+</head>
+<body>
+
+  <!-- Header / Nav -->
+  <header aria-label="Encabezado principal">
+    <div class="container nav" role="navigation">
+      <div class="logo" aria-label="J’S Tire Shop">J’S Tire Shop</div>
+      <div class="cta-mini" aria-label="Contacto rápido">
+        <span class="contact-mini" style="margin-right:6px;">2701 Springfield Ave, Laredo, TX 78040</span>
+        <a href="tel:+19565585230" class="btn btn-primary" style="padding:10px 14px;">Llamar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main" class="container" style="padding-top:20px;">
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Sección principal">
+      <div class="hero-content">
+        <h1>J’S Tire Shop</h1>
+        <div class="subtitle">Reliable Tire Service in Laredo, TX</div>
+        <p>Affordable tire services, quick repairs, and excellent customer service at 2701 Springfield Ave.</p>
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap;gap:12px;">
+          <a href="tel:+19565585230" class="btn btn-primary" aria-label="Llamar ahora">Call Now</a>
+          <a href="https://maps.google.com/?q=2701+Springfield+Ave+Laredo+TX+78040" target="_blank" rel="noopener" class="btn btn-secondary" aria-label="Obtener direcciones">Get Directions</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Imagen de llantas y servicio automotriz">
+        <!-- Imagen relacionada con llantas y servicio automotriz -->
+        <img src="https://images.unsplash.com/photo-1549923746-2b8f3a9a8adf?q=80&w=1200&auto=format&fit=crop" alt="Llantas y taller automotriz" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="services" aria-label="Servicios de la tienda">
+      <h2>Servicios principales</h2>
+      <p class="section-intro">Servicios locales de llantas, orientados a la rapidez y economía para conductores de Laredo.</p>
+
+      <div class="services-grid" aria-label="Tarjeta de servicios">
+        <!-- Servicio 1: Tire repair -->
+        <article class="card" aria-label="Reparación de neumáticos">
+          <div class="icon" aria-hidden="true">
+            <!-- icono simple de neumático -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41A5 5 0 0 0 14 7l-4-4-4 4a5 5 0 0 0 7.41 6.41l.59-.41 2.59 2.59a1 1 0 0 0 1.41-1.41l-2-2z"/>
+              <circle cx="9" cy="14" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Reparación de neumáticos</h3>
+            <p>Reparaciones rápidas y fiables para pinchazos y daños menores.</p>
+          </div>
+        </article>
+
+        <!-- Servicio 2: Flat tire service -->
+        <article class="card" aria-label="Servicio de llanta plana">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h6l2-6 2 6h6l-3 8 4 4-9 0-4-4 2-6z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Servicio de llanta plana</h3>
+            <p>Servicios para llantas desinfladas o dañadas para lograr conducción segura.</p>
+          </div>
+        </article>
+
+        <!-- Servicio 3: Used tires -->
+        <article class="card" aria-label="Neumaticos usados">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2a10 10 0 0 0-9.95 9.95A10 10 0 0 0 12 22a10 10 0 0 0 9.95-10.05A10 10 0 0 0 12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Neumáticos usados</h3>
+            <p>Opciones asequibles para llantas verificadas y en buen estado.</p>
+          </div>
+        </article>
+
+        <!-- Servicio 4: Tire replacement -->
+        <article class="card" aria-label="Reemplazo de neumáticos">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h6l2-6 2 6h6"/>
+              <path d="M5 12l-2 7h18l-2-7"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Reemplazo de neumáticos</h3>
+            <p>Neumáticos nuevos o de segunda mano revisados para tu vehículo.</p>
+          </div>
+        </article>
+
+        <!-- Servicio 5: Nail removal / patch -->
+        <article class="card" aria-label="Extracción de clavo / parche">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v6"/>
+              <path d="M6 6l6 6 6-6"/>
+              <path d="M3 21l4-4 2 2-4 4"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Extracción de clavo / parche</h3>
+            <p>Remoción de clavos y reparación rápida para volver a la ruta.</p>
+          </div>
+        </article>
+
+        <!-- Servicio 6: Tire pressure check -->
+        <article class="card" aria-label="Revisión de la presión de las llantas">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a9 9 0 1 0 0 18v0"/>
+              <path d="M9 12h6"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Revisión de la presión</h3>
+            <p>Chequeo de presión y recomendación de ajustes para seguridad y ahorro.</p>
+          </div>
+        </article>
+
+        <!-- Servicio 7: Wheel/rim assistance -->
+        <article class="card" aria-label="Asistencia de rueda / rin">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M3 12h6"/>
+              <path d="M15 12h6"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Asistencia de rueda / rin</h3>
+            <p>Ayuda con montaje, balanceo y seguridad de rines para tu vehículo.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Trust / Reviews -->
+    <section id="trust" aria-label="Confianza y reseñas">
+      <div class="grid-2" style="align-items:stretch;">
+        <!-- Reseñas destacadas -->
+        <div class="trust" aria-label="Reseñas destacadas">
+          <h3 style="margin:0 0 6px;">4.8 ★ Google Rating</h3>
+          <div class="rating" aria-label="Calificación promedio de Google">4.8</div>
+          <div class="section-intro" style="margin-top:0">Based on 18 reviews</div>
+
+          <div class="reviews" aria-label="Opiniones de clientes">
+            <div class="quote">“Excellent service.”</div>
+            <div class="quote">“Very reasonable price.”</div>
+            <div class="quote">“Customer service was excellent. Paid $10 to remove a nail from the tire.”</div>
+          </div>
+
+          <p class="section-intro" style="margin-top:8px;color:#bbb">
